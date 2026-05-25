@@ -1,0 +1,140 @@
+{
+  "name": "Simple_Weather_bot",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "5f1c9733-2480-4630-9b46-4b7b7b814802",
+      "name": "When chat message received",
+      "webhookId": "d0e66f0d-5fa2-4668-abd6-04f069284767"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        -16
+      ],
+      "id": "f66246ed-14bc-4dc9-b8e1-2bdd4175cc39",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "cityName": "={{ $fromAI('City', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.openWeatherMapTool",
+      "typeVersion": 1,
+      "position": [
+        208,
+        112
+      ],
+      "id": "fc1b5ff3-ca29-4e2f-bdf4-6984e19a29cd",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "J5L0T0MatzxKK3LX",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        128
+      ],
+      "id": "c1cdfcdd-8053-4b4d-87d2-beea651d2d55",
+      "name": "Cohere Chat Model",
+      "credentials": {
+        "cohereApi": {
+          "id": "2jw3vzm3z0fdMQ6U",
+          "name": "CohereApi account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        192
+      ],
+      "id": "bf692ffb-4d94-441a-b1d4-ff8449a14abc",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c5f94b10-cd66-40b7-a0c2-90271100efd8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3628a09a77b874938b398a7251b97e9fa7dd36a8d30a7ed93dcd52f1bfd65ef3"
+  },
+  "id": "gHfvzkuCVJQJ49cN",
+  "tags": []
+}
